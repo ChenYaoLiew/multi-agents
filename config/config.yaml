@@ -1,0 +1,196 @@
+# Multi-Agent Collaboration System Configuration
+
+system:
+  name: "Multi-Agent Collaboration System"
+  version: "1.0.0"
+  environment: "production"  # development, staging, production
+  debug: false
+
+# LLM Configuration
+llm:
+  default_provider: "openai"
+  timeout_seconds: 30
+  max_retries: 3
+
+  providers:
+    openai:
+      model: "gpt-4"
+      temperature: 0.7
+      max_tokens: 2000
+    
+    anthropic:
+      model: "claude-3-sonnet"
+      temperature: 0.7
+      max_tokens: 2000
+
+# Budget and Cost Control
+budget:
+  daily_limit: 100.0  # USD
+  alert_threshold: 0.8  # Alert at 80% of budget
+  monthly_limit: 2000.0
+  
+  model_tiers:
+    light:
+      max_calls_per_day: 10000
+      models: ["gpt-3.5-turbo", "claude-3-haiku"]
+    
+    standard:
+      max_calls_per_day: 5000
+      models: ["gpt-4", "claude-3-sonnet"]
+    
+    advanced:
+      max_calls_per_day: 1000
+      models: ["gpt-4-turbo", "claude-3-opus"]
+
+# Database Configuration
+database:
+  type: "sqlite"
+  path: "data/multi_agent.db"
+  backup_enabled: true
+  backup_interval_hours: 24
+
+# Agent Configuration
+agents:
+  orchestrator:
+    enabled: true
+    max_concurrent_workflows: 10
+    workflow_timeout_seconds: 300
+  
+  reception:
+    enabled: true
+    greeting_templates: 5
+    max_queue_size: 100
+  
+  review:
+    enabled: true
+    auto_approve_low_risk: true
+    risk_threshold: "medium"
+    
+    risk_rules:
+      high:
+        - "age_under_16"
+        - "previous_ban"
+        - "suspicious_referral"
+      
+      medium:
+        - "incomplete_profile"
+        - "new_steam_account"
+  
+  database:
+    enabled: true
+    connection_pool_size: 10
+    query_timeout_seconds: 30
+  
+  operation:
+    enabled: true
+    content_cache_ttl: 3600
+    max_content_length: 5000
+  
+  support:
+    enabled: true
+    faq_update_interval_hours: 24
+    escalation_keywords:
+      - "hack"
+      - "cheat"
+      - "stolen"
+      - "scam"
+      - "harassment"
+    urgent_keywords:
+      - "urgent"
+      - "emergency"
+      - "stuck"
+      - "crash"
+
+# Content Generation
+content:
+  cache_enabled: true
+  cache_ttl_seconds: 7200
+  
+  platforms:
+    tiktok:
+      max_length: 2200
+      max_hashtags: 5
+      tone: "casual"
+    
+    instagram:
+      max_length: 2200
+      max_hashtags: 30
+      tone: "visual"
+    
+    twitter:
+      max_length: 280
+      max_hashtags: 3
+      tone: "concise"
+    
+    shopee:
+      max_length: 3000
+      tone: "sales"
+    
+    amazon:
+      max_length: 2000
+      tone: "professional"
+
+# Cache Configuration
+cache:
+  type: "memory"
+  default_ttl: 3600
+  max_size: 10000
+  
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 0
+
+# Logging
+logging:
+  level: "INFO"
+  format: "structured"  # structured, json, simple
+  
+  files:
+    system: "logs/system.log"
+    agents: "logs/agents.log"
+    errors: "logs/errors.log"
+  
+  rotation:
+    max_size_mb: 100
+    max_files: 10
+    
+# Monitoring
+monitoring:
+  enabled: true
+  metrics_interval_seconds: 60
+  
+  alerts:
+    enabled: true
+    channels:
+      - "discord"
+      - "email"
+    
+    thresholds:
+      error_rate: 0.05  # 5% error rate
+      response_time_ms: 5000  # 5 seconds
+      budget_usage: 0.8  # 80% of budget
+
+# Webhook & Integration
+webhooks:
+  discord:
+    enabled: true
+    webhook_url: ""  # Set via environment variable
+    alert_channel: "system-alerts"
+  
+  telegram:
+    enabled: false
+    bot_token: ""  # Set via environment variable
+    chat_id: ""
+
+# Security
+security:
+  rate_limit:
+    requests_per_minute: 60
+    burst_size: 10
+  
+  api_key_rotation_days: 90
+  
+  allowed_hosts:
+    - "localhost"
+    - "127.0.0.1"

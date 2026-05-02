@@ -1,0 +1,199 @@
+# Agent-specific configurations
+
+# Reception Agent Settings
+reception:
+  capabilities:
+    - name: "collect_player_info"
+      priority: 1
+      required_fields:
+        - "player_name"
+        - "discord_id"
+        - "steam_id"
+        - "age"
+    
+    - name: "classify_request"
+      priority: 2
+      categories:
+        - "onboarding"
+        - "support"
+        - "complaint"
+        - "content"
+        - "general"
+  
+  templates:
+    greeting:
+      - "欢迎，{player_name}！🎮 很高兴见到你！有什么可以帮助你的吗？"
+      - "你好 {player_name}！欢迎来到社区！我是你的接待助手。"
+      - "嗨 {player_name}！👋 准备开始冒险了吗？"
+
+# Review Agent Settings
+review:
+  risk_assessment:
+    weights:
+      age_factor: 0.2
+      violation_history: 0.3
+      account_age: 0.15
+      profile_completeness: 0.15
+      referral_source: 0.2
+    
+    thresholds:
+      auto_approve: 25
+      manual_review: 50
+      auto_reject: 75
+  
+  complaint_analysis:
+    severity_levels:
+      - "critical"
+      - "high"
+      - "medium"
+      - "low"
+    
+    required_evidence:
+      critical: 3
+      high: 2
+      medium: 1
+      low: 0
+
+# Database Agent Settings
+database:
+  queries:
+    player_lookup:
+      cache_ttl: 300
+      timeout: 5
+    
+    violation_query:
+      cache_ttl: 60
+      timeout: 10
+    
+    report_generation:
+      cache_ttl: 0
+      timeout: 30
+  
+  retention:
+    incident_logs_days: 365
+    transaction_logs_days: 730
+    support_tickets_days: 365
+
+# Operation Agent Settings
+operation:
+  content_generation:
+    max_variants: 5
+    default_tone: "professional"
+    
+    templates:
+      announcement:
+        header: "📢 **{title}** 📢\n\n"
+        footer: "\n\n---\n感谢大家对服务器的支持！"
+      
+      welcome:
+        header: "🎉 欢迎 {player_name} 加入 {server_name}! 🎉\n\n"
+        tips:
+          - "📖 阅读服务器规则，确保良好的游戏体验"
+          - "💬 加入我们的 Discord 社区与其他玩家交流"
+          - "🎯 完成新手任务获得启动资金"
+          - "🛡️ 保护好你的财产，了解安全区域"
+      
+      changelog:
+        sections:
+          new: "### ✨ 新功能\n"
+          fix: "### 🐛 修复\n"
+          change: "### 🔧 改动\n"
+
+# Support Agent Settings
+support:
+  faq:
+    update_interval_hours: 24
+    similarity_threshold: 0.6
+    max_results: 3
+  
+  troubleshooting:
+    max_steps: 5
+    escalation_after_attempts: 3
+    
+    common_issues:
+      - id: "connection"
+        name: "无法连接"
+        solutions:
+          - "检查 FiveM 客户端是否为最新版本"
+          - "清除 FiveM 缓存"
+          - "检查网络连接"
+          - "暂时关闭防火墙"
+      
+      - id: "performance"
+        name: "游戏卡顿"
+        solutions:
+          - "降低游戏画质设置"
+          - "关闭不必要的后台程序"
+          - "更新显卡驱动"
+          - "调整绘制距离"
+      
+      - id: "data_loss"
+        name: "角色数据丢失"
+        solutions:
+          - "尝试重新登录服务器"
+          - "联系数据库管理员"
+          - "提供相关信息等待调查"
+        urgent: true
+        escalate_immediately: true
+  
+  escalation:
+    keywords:
+      - "hack"
+      - "cheat"
+      - "stolen"
+      - "scam"
+      - "harassment"
+      - "ban"
+      - "suspended"
+    
+    auto_escalate_severity:
+      - "critical"
+      - "high"
+    
+    response_time_targets:
+      critical: 300    # 5 minutes
+      high: 1800        # 30 minutes
+      medium: 7200      # 2 hours
+      low: 86400        # 24 hours
+
+# FAQ Database
+faq_database:
+  - question: "如何加入服务器"
+    answer: "要加入服务器，请完成以下步骤：\n1. 在 Discord 中提交白名单申请\n2. 填写完整的玩家资料\n3. 等待审核（通常24小时内）\n4. 审核通过后会收到服务器连接信息"
+    category: "onboarding"
+    confidence: 0.95
+  
+  - question: "服务器规则"
+    answer: "我们的核心规则包括：\n1. 禁止作弊、外挂或漏洞利用\n2. 尊重其他玩家，禁止骚扰\n3. 禁止恶意破坏他人财产\n4. 遵守角色扮演规则\n5. 禁止使用歧视性语言"
+    category: "rules"
+    confidence: 0.95
+  
+  - question: "如何赚钱"
+    answer: "游戏中有多种赚钱方式：\n1. 完成工作任务\n2. 经营生意\n3. 参与活动获得奖励\n4. 完成成就获得奖金\n5. 与其他玩家交易"
+    category: "gameplay"
+    confidence: 0.90
+  
+  - question: "死了怎么办"
+    answer: "如果你的角色死亡：\n1. 你会在医院重生\n2. 会损失部分随身携带的现金\n3. 物品会留在死亡地点\n4. 可以联系 EMS 获得帮助\n5. 购买保险可以减少损失"
+    category: "gameplay"
+    confidence: 0.92
+  
+  - question: "如何报告bug"
+    answer: "发现 Bug 请按以下方式报告：\n1. 在 Discord 的 #bug-reports 频道提交\n2. 详细描述问题发生的步骤\n3. 提供截图或视频\n4. 说明你的游戏环境"
+    category: "technical"
+    confidence: 0.93
+  
+  - question: "怎么联系管理员"
+    answer: "联系管理员的方式：\n1. 在 Discord 中 @提及在线管理员\n2. 使用游戏内的 /report 命令\n3. 在 Discord 创建工单\n4. 紧急问题可以私信管理员"
+    category: "support"
+    confidence: 0.95
+  
+  - question: "服务器什么时候重置"
+    answer: "服务器维护时间：\n• 每日重启：北京时间凌晨 4:00\n• 每周维护：周一凌晨 3:00\n• 紧急维护：如有需要会提前公告"
+    category: "technical"
+    confidence: 0.94
+  
+  - question: "如何创建帮派"
+    answer: "创建帮派的要求：\n1. 至少 4 名成员\n2. 创建者需要达到等级 10\n3. 支付创建费用 $50,000\n4. 帮派名称需通过审核\n5. 遵守帮派相关规则"
+    category: "gameplay"
+    confidence: 0.88
